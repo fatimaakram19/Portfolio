@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatima Akram | Software Developer & Video Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: rgba(15, 23, 42, 0.72);
+            --border: rgba(148, 163, 184, 0.14);
+            --accent-1: #38bdf8;
+            --accent-2: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.12), transparent 35%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08), transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 11, 20, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 7rem 8% 4rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-1);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            max-width: 850px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: #fff;
+            padding: 0.85rem 1.9rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.85rem 1.9rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            color: var(--accent-1);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Grid & Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h3 {
+            font-size: 1.22rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-main);
+        }
+
+        .card .meta {
+            font-size: 0.85rem;
+            color: var(--accent-1);
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+            display: block;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tags */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+        }
+
+        /* Skills Grid */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .skill-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.65rem 1.3rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--accent-1);
+            color: var(--accent-1);
+            transform: translateY(-2px);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.75rem 1.3rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-1);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.2rem 8%;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero { padding-top: 6rem; }
+            section { padding: 3.5rem 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">fatima.dev</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Available for Internships & Freelance Projects
+        </div>
+        <h1>Hi, I'm <span class="gradient-text">Fatima Akram</span></h1>
+        <p>5th-Semester BS Computer Science student at Mohammad Ali Jinnah University (MAJU), Developer, and Freelance Video Editor building clean web apps, Linux tools, and engaging visual stories.</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-header">
+            <span class="section-tag">Academic Background</span>
+            <h2>Education</h2>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <span class="meta">2024 – Present • CGPA: 3.57</span>
+                <h3>Bachelor of Science in Computer Science (BSCS)</h3>
+                <p><strong>Mohammad Ali Jinnah University (MAJU), Karachi</strong></p>
+                <p style="margin-top: 0.6rem;">Focused on core systems, software engineering, and web technologies through hands-on labs and project-based learning.</p>
+                <div class="tag-row">
+                    <span class="tag">Operating Systems</span>
+                    <span class="tag">COA & 8086 Assembly</span>
+                    <span class="tag">Theory of Automata</span>
+                    <span class="tag">Web Development</span>
+                    <span class="tag">Probability & Stats</span>
+                </div>
+            </div>
+            <div class="card">
+                <span class="meta">Freelance Experience • Ongoing</span>
+                <h3>Video Editor & Content Producer</h3>
+                <p><strong>Remote / Client Projects</strong></p>
+                <p style="margin-top: 0.6rem;">Editing multi-chapter voiceover videos, structuring narratives, and curating high-retention B-roll footage using Adobe Premiere Pro and Storyblocks.</p>
+                <div class="tag-row">
+                    <span class="tag">Adobe Premiere Pro</span>
+                    <span class="tag">Storyblocks</span>
+                    <span class="tag">Visual Storytelling</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <span class="section-tag">Capabilities</span>
+            <h2>Technical Skills</h2>
+        </div>
+        <div class="skills-wrap">
+            <span class="skill-pill">HTML5 & CSS3</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">Linux & Bash Scripting</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Git & GitHub</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">8086 Assembly (DOSBox)</span>
+            <span class="skill-pill">VirtualBox</span>
+            <span class="skill-pill">Adobe Premiere Pro</span>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <span class="section-tag">Selected Work</span>
+            <h2>Featured Projects</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="meta">Web Development</span>
+                <h3>Interactive Quiz Web App</h3>
+                <p>Dynamic quiz platform featuring live countdown timers, progress indicators, real-time score tracking, and multiple difficulty modes.</p>
+                <div class="tag-row">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+            <div class="card">
+                <span class="meta">DevOps & OS Lab</span>
+                <h3>Dockerized Portfolio Website</h3>
+                <p>Personal portfolio containerized with an Nginx Alpine Docker image on Ubuntu Linux and deployed globally via GitHub Pages.</p>
+                <div class="tag-row">
+                    <span class="tag">Docker</span>
+                    <span class="tag">Nginx</span>
+                    <span class="tag">Ubuntu</span>
+                    <span class="tag">GitHub Pages</span>
+                </div>
+            </div>
+            <div class="card">
+                <span class="meta">Systems Programming</span>
+                <h3>8086 Assembly Lab Suite</h3>
+                <p>Low-level programs built and tested in DOSBox exploring registers, memory addressing, loops, and DOS interrupt-driven I/O.</p>
+                <div class="tag-row">
+                    <span class="tag">8086 ASM</span>
+                    <span class="tag">DOSBox</span>
+                    <span class="tag">COA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="section-header">
+            <span class="section-tag">Milestones</span>
+            <h2>Certifications & Highlights</h2>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <span class="meta">December 2026</span>
+                <h3>Linux & Operating Systems Certification</h3>
+                <p>Completed online coursework covering Linux command-line workflows, shell scripting, file permissions, process management, and virtualized lab environments.</p>
+            </div>
+            <div class="card">
+                <span class="meta">Academic Distinction</span>
+                <h3>Peer Lab Support & Technical Mentoring</h3>
+                <p>Assisted classmates with Ubuntu VirtualBox configurations, OS lab exam prep, and structured mock test creation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="card contact-card">
+            <span class="section-tag">Let's Connect</span>
+            <h2>Get In Touch</h2>
+            <p style="color: var(--text-muted); margin-top: 0.6rem;">Open to internships, collaborative CS projects, and freelance video editing opportunities. Feel free to reach out!</p>
+            <div class="contact-links">
+                <a class="contact-item" href="mailto:fatimaakram833@gmail.com">📧 fatimaakram833@gmail.com</a>
+                <a class="contact-item" href="https://github.com/fatimaakram19" target="_blank">💻 github.com/fatimaakram19</a>
+                <span class="contact-item">📍 Karachi, Pakistan</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Fatima Akram. Built with HTML & CSS, containerized with Docker, and hosted on GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
